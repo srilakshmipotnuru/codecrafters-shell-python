@@ -5,9 +5,17 @@ def main():
     def repl():
         sys.stdout.write("$ ")
         userInput = input()
+        if "exit" in userInput:
+            if "0" in userInput:
+                return 0
+            if "1" in userInput:
+                return 1
+            return
         print(f"{userInput}: command not found")
     while True:
-        repl()
+        val= repl()
+        if val is not None:
+            return val
     
 if __name__ == "__main__":
     main()
