@@ -4,17 +4,28 @@ import sys
 def main():
     def echo(s):
         print(s)
+    
+    def type(s):
+        if s in ['echo', 'type', 'exit']:
+            print(f"{s} is a shell builtin")
+        else:
+            print(f"{s}: not found")
+
     def repl():
         sys.stdout.write("$ ")
         userInput = input()
-        if "exit" in userInput:
-            if " 0" in userInput:
-                sys.exit(0)
-            if " 1" in userInput:
-                sys.exit(1)
+        if not userInput:
+            return
+        splitInput = userInput.split(" ")
+        if splitInput[0] == "exit":
+            if len(splitInput) > 1:
+                if splitInput[1] == "0" or splitInput[1] == "1":
+                    return sys.exit(int(splitInput[1]))
             return -1
-        elif "echo" in userInput:
+        if splitInput[0] == "echo":
             echo(userInput.replace("echo ", ""))
+        elif splitInput[0] == "type":
+            type(userInput.replace("type ", ""))
         else:
             print(f"{userInput}: command not found")
     while True:
