@@ -6,11 +6,11 @@ def main():
         sys.stdout.write("$ ")
         userInput = input()
         if "exit" in userInput:
-            if "0" in userInput:
+            if " 0" in userInput:
                 return 0
-            if "1" in userInput:
+            if " 1" in userInput:
                 return 1
-            return
+            return -1
         print(f"{userInput}: command not found")
     while True:
         val= repl()
