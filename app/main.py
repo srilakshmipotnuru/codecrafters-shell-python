@@ -4,15 +4,14 @@ import sys
 def main():
     def echo(s):
         print(s)
-
     def repl():
         sys.stdout.write("$ ")
         userInput = input()
         if "exit" in userInput:
             if " 0" in userInput:
-                return 0
+                sys.exit(0)
             if " 1" in userInput:
-                return 1
+                sys.exit(1)
             return -1
         elif "echo" in userInput:
             echo(userInput.replace("echo ", ""))
@@ -21,7 +20,9 @@ def main():
     while True:
         val= repl()
         if val is not None:
-            return val
+            if val != -1:
+                return val
+            return 
     
 if __name__ == "__main__":
     main()
