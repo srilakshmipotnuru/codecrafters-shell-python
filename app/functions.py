@@ -1,12 +1,20 @@
 import sys
+import os
 def echo(s):
         print(s)
     
 def type(s):
     if s.strip() in ['echo', 'type', 'exit']:
         print(f"{s} is a shell builtin")
-    else:
-        print(f"{s}: not found")
+        return
+    path_variable = os.getenv('PATH')
+    split_paths = path_variable.split(os.pathsep)
+    for path in split_paths:
+        full_path = os.path.join(path, s)
+        if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
+            print(f"{s} is {full_path}")
+            return
+    print(f"{s}: not found")
 
 def repl():
     sys.stdout.write("$ ")
