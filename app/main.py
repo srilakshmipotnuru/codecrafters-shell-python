@@ -1,4 +1,4 @@
-from functions import repl
+from app.functions import repl
 
 
 def main():
