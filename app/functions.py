@@ -12,7 +12,7 @@ def type(s):
     split_paths = path_variable.split(os.pathsep)
     splitInput = s.split(" ")
     for path in split_paths:
-        full_path = os.path.join(path, splitInput[0])
+        full_path = os.path.join(path, s)
         if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
             subprocess.run([full_path, *splitInput[1:]])
             return
