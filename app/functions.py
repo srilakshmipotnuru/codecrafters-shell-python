@@ -10,13 +10,23 @@ def type(s):
         return
     path_variable = os.getenv('PATH')
     split_paths = path_variable.split(os.pathsep)
-    splitInput = s.split(" ")
+    for path in split_paths:
+        full_path = os.path.join(path, s)
+        if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
+            print(f"{s} is {full_path}")
+            return
+    print(f"{s}: not found")
+
+def execute_command(command):
+    path_variable = os.getenv('PATH')
+    split_paths = path_variable.split(os.pathsep)
+    splitInput = command.split(" ")
     for path in split_paths:
         full_path = os.path.join(path, splitInput[0])
         if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
-            subprocess.run([full_path, *splitInput[1:]])
+            subprocess.run([splitInput[0], *splitInput[1:]])
             return
-    print(f"{s}: not found")
+    print(f"{command}: not found")
 
 def repl():
     sys.stdout.write("$ ")
@@ -34,4 +44,4 @@ def repl():
     elif splitInput[0] == "type":
         type(userInput.replace("type ", ""))
     else:
-        type(userInput)
+        execute_command(userInput)
