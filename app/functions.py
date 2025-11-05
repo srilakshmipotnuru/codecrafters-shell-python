@@ -12,9 +12,9 @@ def type(s):
     split_paths = path_variable.split(os.pathsep)
     splitInput = s.split(" ")
     for path in split_paths:
-        full_path = os.path.join(path, s)
+        full_path = os.path.join(path, splitInput[0])
         if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
-            subprocess.run([full_path, *splitInput[1:]])
+            subprocess.run([splitInput[0], *splitInput[1:]])
             return
     print(f"{s}: not found")
 
