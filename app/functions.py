@@ -5,6 +5,7 @@ def echo(s):
         if s.startswith("'") and s.endswith("'"):
             print(s.replace("'", ""))
             return
+        s = s.strip()
         res=""
         quote=False
         for ch in s:
@@ -14,7 +15,7 @@ def echo(s):
             if ch==" " and quote:
                 res+= " "
             else:
-                if res[-1]==" " and ch==" ":
+                if res and res[-1]==" " and ch==" ":
                     continue
                 res+=ch
         print(res)
