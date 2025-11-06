@@ -11,7 +11,7 @@ def echo(s):
             if ch=="'":
                 quote=not quote
                 continue
-            if ch==" " and not quote:
+            if ch==" " and quote:
                 res+= " "
             else:
                 res+=ch
