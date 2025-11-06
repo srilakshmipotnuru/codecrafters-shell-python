@@ -1,29 +1,13 @@
 import sys
 import os
 import subprocess
-import re
-
-def stringRefine(s):
-    s = s.strip()
-    res=""
-    quote=False
-    for ch in s:
-        if ch=="'":
-            quote=not quote
-            continue
-        if ch==" " and quote:
-            res+= " "
-        else:
-            if res and res[-1]==" " and ch==" ":
-                continue
-            res+=ch
-    return res
+import shlex
+import shutil
 
 def echo(s):
-        if s.startswith("'") and s.endswith("'"):
-            print(s.replace("'", ""))
-            return
-        print(stringRefine(s))
+        split = shlex.split(s)
+        output = ' '.join(split)
+        print(output)
 
 def type(s):
     if s.strip() in ['echo', 'type', 'exit']:
@@ -39,20 +23,12 @@ def type(s):
     print(f"{s}: not found")
 
 def execute_command(command):
-    path_variable = os.getenv('PATH')
-    split_paths = path_variable.split(os.pathsep)
-    splitInput = command.split(" ")
-    if splitInput[0] == "cat":
-        matches = re.findall(r"'[^']*'|\S+", command.replace("cat ", ""))
-        subprocess.run([splitInput[0], *matches])
-        return
-    for path in split_paths:
-        full_path = os.path.join(path, splitInput[0])
-        if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
-            subprocess.run([splitInput[0], *splitInput[1:]])
-            return
-    print(f"{command}: not found")
-    
+    args = shlex.split(command)
+    path = shutil.which(args[0])
+    if path:
+        subprocess.run(args)
+    else:
+        print(f"{args[0]}: not found")
 
 def repl():
     sys.stdout.write("$ ")
