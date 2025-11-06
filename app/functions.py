@@ -2,7 +2,12 @@ import sys
 import os
 import subprocess
 def echo(s):
-        print(s)
+        if s.startswith("'") and s.endswith("'"):
+            print(s.replace("'", ""))
+            return
+        s.replace("'", '')
+        split_s = s.split(" ")
+        print(" ".join(split_s))
     
 def type(s):
     if s.strip() in ['echo', 'type', 'exit']:
