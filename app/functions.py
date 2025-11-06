@@ -14,7 +14,7 @@ def manualSplit(s):
         if backslash:
             current+=ch
             backslash=False
-        elif ch=="\\" and not singlequote:
+        elif ch=="\\" and not singlequote and not doublequote:
             backslash=True
         elif ch=="'" and not doublequote:
             singlequote=not singlequote
