@@ -14,6 +14,8 @@ def echo(s):
             if ch==" " and quote:
                 res+= " "
             else:
+                if res[-1]==" " and ch==" ":
+                    continue
                 res+=ch
         print(res)
 
