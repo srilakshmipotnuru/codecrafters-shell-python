@@ -1,6 +1,7 @@
 import sys
 import os
 import subprocess
+import re
 
 def stringRefine(s):
     s = s.strip()
