@@ -20,9 +20,10 @@ def manualSplit(s):
             singlequote=not singlequote
         elif ch=='"' and not singlequote:
             doublequote=not doublequote
-        elif ch==" " and not singlequote and not doublequote and current!="":
-            tokens.append(current)
-            current=""
+        elif ch==" " and not singlequote and not doublequote:
+            if current:
+                tokens.append(current)
+                current=""
         else:
             current+=ch
     tokens.append(current)
