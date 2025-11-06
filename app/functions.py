@@ -5,10 +5,18 @@ def echo(s):
         if s.startswith("'") and s.endswith("'"):
             print(s.replace("'", ""))
             return
-        s.replace("'", '')
-        split_s = s.split()
-        print(" ".join(split_s))
-    
+        res=""
+        quote=False
+        for ch in s:
+            if ch=="'":
+                quote=not quote
+                continue
+            if ch==" " and not quote:
+                res+= " "
+            else:
+                res+=ch
+        print(res)
+
 def type(s):
     if s.strip() in ['echo', 'type', 'exit']:
         print(f"{s} is a shell builtin")
