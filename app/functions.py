@@ -1,11 +1,35 @@
 import sys
 import os
 import subprocess
-import shlex
 import shutil
 
+
+def manualSplit(s):
+    tokens=[]
+    current=""
+    singlequote=False
+    doublequote=False
+    backslash=False
+    for ch in s:
+        if backslash:
+            current+=ch
+            backslash=False
+        elif ch=="\\" and not singlequote:
+            backslash=True
+        elif ch=="'" and not doublequote:
+            singlequote=not singlequote
+        elif ch=='"' and not singlequote:
+            doublequote=not doublequote
+        elif ch==" " and not singlequote and not doublequote and current!="":
+            tokens.append(current)
+            current=""
+        else:
+            current+=ch
+    tokens.append(current)
+    return tokens
+
 def echo(s):
-        split = shlex.split(s)
+        split = manualSplit(s)
         output = ' '.join(split)
         print(output)
 
@@ -23,7 +47,7 @@ def type(s):
     print(f"{s}: not found")
 
 def execute_command(command):
-    args = shlex.split(command)
+    args = manualSplit(command)
     path = shutil.which(args[0])
     if path:
         subprocess.run(args)
