@@ -12,6 +12,9 @@ def manualSplit(s):
     backslash=False
     for ch in s:
         if backslash:
+            if ch not in ["\\", '"'] and doublequote:
+                current+=ch
+                continue
             current+=ch
             backslash=False
         elif ch=="\\" and not singlequote:
