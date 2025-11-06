@@ -6,7 +6,7 @@ def echo(s):
             print(s.replace("'", ""))
             return
         s.replace("'", '')
-        split_s = s.split(" ")
+        split_s = s.split()
         print(" ".join(split_s))
     
 def type(s):
