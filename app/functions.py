@@ -1,24 +1,18 @@
 import sys
 import os
 import subprocess
+import re
+
+def stringRefine(s):
+    parts = re.findall(r"'([^']*)'|(\S+)", s)
+    result = [a or b for a, b in parts]
+    return result
+
 def echo(s):
         if s.startswith("'") and s.endswith("'"):
             print(s.replace("'", ""))
             return
-        s = s.strip()
-        res=""
-        quote=False
-        for ch in s:
-            if ch=="'":
-                quote=not quote
-                continue
-            if ch==" " and quote:
-                res+= " "
-            else:
-                if res and res[-1]==" " and ch==" ":
-                    continue
-                res+=ch
-        print(res)
+        print("".join(stringRefine(s)))
 
 def type(s):
     if s.strip() in ['echo', 'type', 'exit']:
@@ -38,7 +32,7 @@ def execute_command(command):
     split_paths = path_variable.split(os.pathsep)
     splitInput = command.split(" ")
     if splitInput[0] == "cat":
-        subprocess.run(splitInput)
+        subprocess.run(splitInput[0], *stringRefine(command.replace("cat ", "")))
         return
     for path in split_paths:
         full_path = os.path.join(path, splitInput[0])
