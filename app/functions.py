@@ -1,6 +1,8 @@
 import sys
 import os
 import subprocess
+import shlex
+import shutil
 def echo(s):
         if s.startswith("'") and s.endswith("'"):
             print(s.replace("'", ""))
@@ -34,15 +36,23 @@ def type(s):
     print(f"{s}: not found")
 
 def execute_command(command):
-    path_variable = os.getenv('PATH')
-    split_paths = path_variable.split(os.pathsep)
-    splitInput = command.split(" ")
-    for path in split_paths:
-        full_path = os.path.join(path, splitInput[0])
-        if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
-            subprocess.run([splitInput[0], *splitInput[1:]])
-            return
-    print(f"{command}: not found")
+    # path_variable = os.getenv('PATH')
+    # split_paths = path_variable.split(os.pathsep)
+    # splitInput = command.split(" ")
+    # for path in split_paths:
+    #     full_path = os.path.join(path, splitInput[0])
+    #     if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
+    #         subprocess.run([splitInput[0], *splitInput[1:]])
+    #         return
+    # print(f"{command}: not found")
+    args = shlex.split(command)
+    if not args:
+        return
+    executable = shutil.which(args[0])
+    if executable:
+        subprocess.run([executable, *args[1:]])
+    else:
+        print(f"{command}: not found")
 
 def repl():
     sys.stdout.write("$ ")
