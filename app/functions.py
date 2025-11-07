@@ -41,43 +41,53 @@ def echo(s):
         split = manualSplit(s)
         output = ' '.join(split)
         print(output)
+        return output
 
 def type(s):
+    result=None
     if s.strip() in ['echo', 'type', 'exit']:
-        print(f"{s} is a shell builtin")
-        return
-    path_variable = os.getenv('PATH')
-    split_paths = path_variable.split(os.pathsep)
-    for path in split_paths:
-        full_path = os.path.join(path, s)
-        if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
-            print(f"{s} is {full_path}")
-            return
-    print(f"{s}: not found")
+        result = f"{s} is a shell builtin"
+    else:
+        path_variable = os.getenv('PATH')
+        split_paths = path_variable.split(os.pathsep)
+        for path in split_paths:
+            full_path = os.path.join(path, s)
+            if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
+                result = f"{s} is {full_path}"
+                break
+        if result is None:
+            result = f"{s} not found"
+    print(result)
+    return result
 
 def execute_command(command):
     args = manualSplit(command)
-    temps = shlex.split(command)
     path = shutil.which(args[0])
     if path:
-        subprocess.run(args)
+        return subprocess.run(args)
     else:
-        print(f"{args[0]}: not found")
+        result = f"{args[0]}: not found"
+        print(result)
+        return result
+
+def functionNavigator(userInput):
+    splitInput = manualSplit(userInput)
+    if splitInput[0] == "exit":
+        if len(splitInput) > 1:
+            if splitInput[1] == "0" or splitInput[1] == "1":
+                return sys.exit(int(splitInput[1]))
+        return sys.exit(0)
+    if splitInput[0] == "echo":
+        return echo(userInput.replace("echo ", ""))
+    elif splitInput[0] == "type":
+        return type(userInput.replace("type ", ""))
+    else:
+        return execute_command(userInput)
+        
 
 def repl():
     sys.stdout.write("$ ")
     userInput = input()
     if not userInput:
         return
-    splitInput = userInput.split(" ")
-    if splitInput[0] == "exit":
-        if len(splitInput) > 1:
-            if splitInput[1] == "0" or splitInput[1] == "1":
-                return sys.exit(int(splitInput[1]))
-        return -1
-    if splitInput[0] == "echo":
-        echo(userInput.replace("echo ", ""))
-    elif splitInput[0] == "type":
-        type(userInput.replace("type ", ""))
-    else:
-        execute_command(userInput)
+    functionNavigator(userInput)
