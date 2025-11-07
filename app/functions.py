@@ -2,6 +2,7 @@ import sys
 import os
 import subprocess
 import shutil
+import shlex
 
 
 def manualSplit(s):
@@ -12,10 +13,16 @@ def manualSplit(s):
     backslash=False
     for ch in s:
         if backslash:
-            current+=ch
-            backslash=False
-        elif (ch=="\\" and not singlequote) or (ch in ['"',"\\"] and doublequote):
-            backslash=True
+            if doublequote and ch not in ['"', '\\']:
+                current += "\\"  # Keep the backslash literal
+            current += ch
+            backslash = False
+        elif ch == "\\":
+            # Backslash rules differ depending on quote mode
+            if singlequote:
+                current += "\\"
+            else:
+                backslash = True
         elif ch=="'" and not doublequote:
             singlequote=not singlequote
         elif ch=='"' and not singlequote:
@@ -26,7 +33,8 @@ def manualSplit(s):
                 current=""
         else:
             current+=ch
-    tokens.append(current)
+    if current:
+        tokens.append(current)
     return tokens
 
 def echo(s):
@@ -49,6 +57,9 @@ def type(s):
 
 def execute_command(command):
     args = manualSplit(command)
+    temps = shlex.split(command)
+    print(args)
+    print(temps)
     path = shutil.which(args[0])
     if path:
         subprocess.run(args)
