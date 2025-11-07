@@ -58,8 +58,6 @@ def type(s):
 def execute_command(command):
     args = manualSplit(command)
     temps = shlex.split(command)
-    print(args)
-    print(temps)
     path = shutil.which(args[0])
     if path:
         subprocess.run(args)
