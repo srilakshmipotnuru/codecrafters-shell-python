@@ -3,7 +3,6 @@ import os
 
 def redirection(string):
     splitInput = manualSplit(string)
-    operators = ['>', '1>', '2>', '>>']
 
     # Find the first redirection operator in splitInput
     redir_index = next((i for i, tok in enumerate(splitInput) if tok in operators), None)

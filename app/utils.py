@@ -29,3 +29,4 @@ def manualSplit(s):
     if current:
         tokens.append(current)
     return tokens
+operators = ['>', '1>', '2>', '>>','1>>','2>>']
