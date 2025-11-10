@@ -46,7 +46,7 @@ def functionNavigator(userInput):
             if splitInput[1] == "0" or splitInput[1] == "1":
                 return sys.exit(int(splitInput[1]))
         return sys.exit(0)
-    elif '>' in splitInput or '>>' in splitInput:
+    elif '>' in splitInput or '>>' in splitInput or '1>' in splitInput:
         return redirection(userInput)
     elif splitInput[0] == "echo":
         return echo(userInput.replace("echo ", ""))
