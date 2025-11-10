@@ -3,7 +3,6 @@ import os
 
 def redirection(string):
     splitInput = manualSplit(string)
-    print(splitInput)
     if '>' in splitInput or '1>' in splitInput:
         index = splitInput.index('>') if '>' in splitInput else splitInput.index('1>')
         cmd=splitInput[:index]
