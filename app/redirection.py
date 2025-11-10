@@ -3,8 +3,9 @@ import os
 
 def redirection(string):
     splitInput = manualSplit(string)
-    if '>' in splitInput:
-        index = splitInput.index('>')
+    print(splitInput)
+    if '>' in splitInput or '1>' in splitInput:
+        index = splitInput.index('>') if '>' in splitInput else splitInput.index('1>')
         cmd=splitInput[:index]
         outfile=splitInput[index+1]
         pid = os.fork()
