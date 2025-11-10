@@ -1,4 +1,4 @@
-from app.utils import manualSplit
+from app.utils import manualSplit, operators
 import os
 
 def redirection(string):
