@@ -2,40 +2,9 @@ import sys
 import os
 import subprocess
 import shutil
-import shlex
+from app.redirection import redirection
+from app.utils import manualSplit
 
-
-def manualSplit(s):
-    tokens=[]
-    current=""
-    singlequote=False
-    doublequote=False
-    backslash=False
-    for ch in s:
-        if backslash:
-            if doublequote and ch not in ['"', '\\']:
-                current += "\\"  # Keep the backslash literal
-            current += ch
-            backslash = False
-        elif ch == "\\":
-            # Backslash rules differ depending on quote mode
-            if singlequote:
-                current += "\\"
-            else:
-                backslash = True
-        elif ch=="'" and not doublequote:
-            singlequote=not singlequote
-        elif ch=='"' and not singlequote:
-            doublequote=not doublequote
-        elif ch==" " and not singlequote and not doublequote:
-            if current:
-                tokens.append(current)
-                current=""
-        else:
-            current+=ch
-    if current:
-        tokens.append(current)
-    return tokens
 
 def echo(s):
         split = manualSplit(s)
@@ -77,7 +46,9 @@ def functionNavigator(userInput):
             if splitInput[1] == "0" or splitInput[1] == "1":
                 return sys.exit(int(splitInput[1]))
         return sys.exit(0)
-    if splitInput[0] == "echo":
+    elif '>' in splitInput or '>>' in splitInput:
+        return redirection(userInput)
+    elif splitInput[0] == "echo":
         return echo(userInput.replace("echo ", ""))
     elif splitInput[0] == "type":
         return type(userInput.replace("type ", ""))
