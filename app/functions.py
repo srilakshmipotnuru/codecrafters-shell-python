@@ -2,8 +2,10 @@ import sys
 import os
 import subprocess
 import shutil
+from app.autocomplete import AutoCompleter
 from app.redirection import redirection
 from app.utils import manualSplit, operators
+import readline
 
 
 def echo(s):
@@ -57,8 +59,11 @@ def functionNavigator(userInput):
         
 
 def repl():
-    sys.stdout.write("$ ")
-    userInput = input()
+    readline.parse_and_bind("tab: complete")
+    completer = AutoCompleter(["echo", "exit"])
+    readline.set_completer(completer.completer)
+
+    userInput = input('$ ')
     if not userInput:
         return
     functionNavigator(userInput)
