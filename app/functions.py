@@ -3,7 +3,7 @@ import os
 import subprocess
 import shutil
 from app.redirection import redirection
-from app.utils import manualSplit
+from utils import manualSplit, operators
 
 
 def echo(s):
