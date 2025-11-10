@@ -3,7 +3,7 @@ import os
 import subprocess
 import shutil
 from app.redirection import redirection
-from utils import manualSplit, operators
+from app.utils import manualSplit, operators
 
 
 def echo(s):
@@ -41,7 +41,6 @@ def execute_command(command):
 
 def functionNavigator(userInput):
     splitInput = manualSplit(userInput)
-    operators = ['>', '>>', '1>', '2>']
     if splitInput[0] == "exit":
         if len(splitInput) > 1:
             if splitInput[1] == "0" or splitInput[1] == "1":
