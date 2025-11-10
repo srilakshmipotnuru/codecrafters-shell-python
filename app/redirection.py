@@ -19,7 +19,7 @@ def redirection(string):
             fd = os.open(outfile, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
         else:
             fd = os.open(outfile, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
-        if redir_op == '2>':
+        if redir_op in ['2>', '2>>']:
             os.dup2(fd, 2)  # redirect stderr
         else:
             os.dup2(fd, 1)  # redirect stdout
