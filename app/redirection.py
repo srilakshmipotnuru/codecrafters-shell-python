@@ -15,7 +15,7 @@ def redirection(string):
 
     pid = os.fork()
     if pid == 0:
-        if redir_op == '>>':
+        if redir_op in ['>>', '1>>', '2>>']:
             fd = os.open(outfile, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
         else:
             fd = os.open(outfile, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
