@@ -41,12 +41,13 @@ def execute_command(command):
 
 def functionNavigator(userInput):
     splitInput = manualSplit(userInput)
+    operators = ['>', '>>', '1>', '2>']
     if splitInput[0] == "exit":
         if len(splitInput) > 1:
             if splitInput[1] == "0" or splitInput[1] == "1":
                 return sys.exit(int(splitInput[1]))
         return sys.exit(0)
-    elif '>' in splitInput or '>>' in splitInput or '1>' in splitInput:
+    elif any(op in splitInput for op in operators):
         return redirection(userInput)
     elif splitInput[0] == "echo":
         return echo(userInput.replace("echo ", ""))
