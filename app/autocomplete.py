@@ -5,8 +5,9 @@ class AutoCompleter:
         executables = []
         path_variable = os.getenv('PATH')
         split_paths = path_variable.split(os.pathsep)
-        print(split_paths)
         for path in split_paths:
+            if not os.path.isdir(path):
+                continue
             for filename in os.listdir(path):
                 full_path = os.path.join(path, filename)
                 if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
