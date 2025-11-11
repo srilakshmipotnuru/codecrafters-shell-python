@@ -32,3 +32,9 @@ Note: This section is for stages 2 and beyond.
    `app/main.py`.
 1. Commit your changes and run `git push origin master` to submit your solution
    to CodeCrafters. Test output will be streamed to your terminal.
+
+
+   1. Implementing basic commands - commands like echo type exit, using os module, creating a repl function,finding executables 
+   2. Quoting - Implemented quoting (close to shlex.split in python) to read the userinput
+   3. Redirection - understanding cmd pipeline, redirection output ,err output (overwrite and append) using os.fork and creating a child process
+   4. Autocompletion - suggesting commands on tab click when user inputs something, also executables in path.
