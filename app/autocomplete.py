@@ -5,6 +5,7 @@ class AutoCompleter:
         executables = []
         path_variable = os.getenv('PATH')
         split_paths = path_variable.split(os.pathsep)
+        print(split_paths)
         for path in split_paths:
             for filename in os.listdir(path):
                 full_path = os.path.join(path, filename)
