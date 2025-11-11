@@ -16,8 +16,8 @@ class AutoCompleter:
 
     def completer(self,text,state):
         matches = [s for s in self.options if s and s.startswith(text)]
+        if len(matches) == 1:
+            return matches[0] + ' ' if state == 0 else None
         if state < len(matches):
-            if len(matches) == 1:
-                return matches[state] + ' '
             return matches[state]
         return None
