@@ -15,7 +15,9 @@ class AutoCompleter:
         self.options = sorted(options) + sorted(executables)
 
     def completer(self,text,state):
-        matches = [s for s in self.options if s and s.startswith(text)] + [None]
-        if len(matches) == 2:
-            return matches[state]+' '
-        return matches[state] if matches[state] else None
+        matches = [s for s in self.options if s and s.startswith(text)]
+        if state < len(matches):
+            if len(matches) == 1:
+                return matches[state] + ' '
+            return matches[state]
+        return None
