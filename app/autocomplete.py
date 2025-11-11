@@ -13,6 +13,7 @@ class AutoCompleter:
                 if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
                     executables.append(filename)
         self.options = sorted(options) + sorted(executables)
+        print(f"Autocomplete options: {self.options}")
 
     def completer(self,text,state):
         matches = [s for s in self.options if s and s.startswith(text)]
