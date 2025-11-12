@@ -37,4 +37,5 @@ Note: This section is for stages 2 and beyond.
    1. Implementing basic commands - commands like echo type exit, using os module, creating a repl function,finding executables 
    2. Quoting - Implemented quoting (close to shlex.split in python) to read the userinput
    3. Redirection - understanding cmd pipeline, redirection output ,err output (overwrite and append) using os.fork and creating a child process
-   4. Autocompletion - suggesting commands on tab click when user inputs something, also executables in path.
+   4. Autocompletion - suggesting commands on tab click when user inputs something, also executables in path. (using readline)
+   5. pipelines - connecting stdout of one command to stdin of other

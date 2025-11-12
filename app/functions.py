@@ -2,6 +2,7 @@ import sys
 import os
 import subprocess
 import shutil
+from app.pipeline import pipeline
 from app.autocomplete import AutoCompleter
 from app.redirection import redirection
 from app.utils import manualSplit, operators
@@ -48,6 +49,8 @@ def functionNavigator(userInput):
             if splitInput[1] == "0" or splitInput[1] == "1":
                 return sys.exit(int(splitInput[1]))
         return sys.exit(0)
+    elif '|' in splitInput:
+        return pipeline(userInput)
     elif any(op in splitInput for op in operators):
         return redirection(userInput)
     elif splitInput[0] == "echo":
