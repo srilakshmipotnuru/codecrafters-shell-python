@@ -10,4 +10,4 @@ def pipeline(cmd):
     p1.stdout.close()
     out,err = p2.communicate()
     print(out.decode("utf-8"))
-    return
+    return out.decode("utf-8")
