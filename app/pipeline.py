@@ -9,5 +9,6 @@ def pipeline(cmd):
     p2 = subprocess.Popen(cmd2, shell=True, stdin=p1.stdout, stdout=subprocess.PIPE)
     p1.stdout.close()
     out,err = p2.communicate()
-    print(out.decode("utf-8"))
-    return out.decode("utf-8")
+    decoded = out.decode("utf-8")
+    print(decoded, end='')
+    return decoded
