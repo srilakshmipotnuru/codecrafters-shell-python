@@ -10,5 +10,12 @@ def pipeline(cmd):
     p1.stdout.close()
     out,err = p2.communicate()
     decoded = out.decode("utf-8")
+    p2.wait()
+    if p1.poll() is None:
+        try:
+            p1.terminate()
+        except Exception:
+            pass
+    p1.wait()
     print(decoded, end='')
     return decoded
