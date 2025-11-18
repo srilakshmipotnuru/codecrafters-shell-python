@@ -8,7 +8,7 @@ def pipeline(cmd):
     p1 = subprocess.Popen(cmd1, shell=True, stdout=subprocess.PIPE)
     p2 = subprocess.Popen(cmd2, shell=True, stdin=p1.stdout, stdout=subprocess.PIPE)
     p1.stdout.close()
-    out,err = p2.communicate()
+    out = p2.stdout.read()
     decoded = out.decode("utf-8")
     p2.wait()
     if p1.poll() is None:
