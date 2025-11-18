@@ -24,7 +24,7 @@ import subprocess
 import os
 import signal
 
-def pipeline_fixed(cmd):
+def pipeline(cmd):
     if '|' not in cmd:
         # Handle single command case if needed
         return 
