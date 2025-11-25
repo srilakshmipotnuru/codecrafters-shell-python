@@ -32,7 +32,7 @@ def manualSplit(s):
         tokens.append(current)
     return tokens
 operators = ['>', '1>', '2>', '>>','1>>','2>>']
-builtins = ['echo', 'type', 'exit']
+builtins = ['echo', 'type', 'exit','history']
 
 def echo(s,print_output=True):
         split = manualSplit(s)
