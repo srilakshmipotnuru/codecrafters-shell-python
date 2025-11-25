@@ -32,7 +32,7 @@ def manualSplit(s):
         tokens.append(current)
     return tokens
 operators = ['>', '1>', '2>', '>>','1>>','2>>']
-builtins = ['echo', 'type', 'exit','history']
+builtins = ['echo', 'type', 'exit','history','pwd']
 history = []
 appended_history_index = [0]  # Using list to make it mutable in functions
 
