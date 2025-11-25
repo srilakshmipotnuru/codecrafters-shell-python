@@ -45,6 +45,8 @@ def functionNavigator(userInput):
         return echo(userInput.replace("echo ", ""))
     elif splitInput[0] == "type":
         return type(userInput.replace("type ", ""))
+    elif splitInput[0] == "pwd":
+        print(os.getcwd())
     else:
         return execute_command(userInput)
         
