@@ -27,7 +27,7 @@ def functionNavigator(userInput):
                 return sys.exit(int(splitInput[1]))
         return sys.exit(0)
     elif '|' in splitInput:
-        pipeline(userInput)
+        return pipeline(userInput)
     elif any(op in splitInput for op in operators):
         return redirection(userInput)
     elif splitInput[0] == "echo":
