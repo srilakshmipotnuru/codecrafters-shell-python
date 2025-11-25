@@ -48,8 +48,7 @@ def functionNavigator(userInput):
     elif splitInput[0] == "pwd":
         print(os.getcwd())
     elif splitInput[0] == "cd":
-        path = splitInput[1] if len(splitInput) > 1 else os.path.expanduser("~")
-        return cd(path)
+        return cd(userInput.replace("cd ", ""))
     else:
         return execute_command(userInput)
         

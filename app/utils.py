@@ -98,6 +98,8 @@ def history_command(cmd):
     return
 
 def cd(path):
+    if path == "~" or path == "":
+        path = os.path.expanduser("~")
     try:
         os.chdir(path)
     except Exception as e:
