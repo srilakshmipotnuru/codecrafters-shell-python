@@ -4,7 +4,7 @@ from app.utils import history
 
 
 def main():
-    if os.environ['HISTFILE']:
+    if 'HISTFILE' in os.environ and os.environ['HISTFILE']:
         histfile = os.environ['HISTFILE']
         try:
             with open(histfile, 'r') as f:

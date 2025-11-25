@@ -23,7 +23,7 @@ def functionNavigator(userInput):
     history.append(userInput)
     splitInput = manualSplit(userInput)
     if splitInput[0] == "exit":
-        if os.environ['HISTFILE'] :
+        if 'HISTFILE' in os.environ and os.environ['HISTFILE'] :
                 histfile = os.environ['HISTFILE']
                 try:
                     with open(histfile, 'w') as f:
