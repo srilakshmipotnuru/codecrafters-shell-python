@@ -101,6 +101,6 @@ def cd(path):
     try:
         os.chdir(path)
     except Exception as e:
-        print(f"cd: {path}: no such file or directory")
+        print(f"cd: {path}: No such file or directory")
 
 
