@@ -97,4 +97,10 @@ def history_command(cmd):
             pass
     return
 
+def cd(path):
+    try:
+        os.chdir(path)
+    except Exception as e:
+        print(f"cd: {path}: no such file or directory")
+
 

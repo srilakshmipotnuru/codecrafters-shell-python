@@ -5,7 +5,7 @@ import shutil
 from app.pipeline import pipeline
 from app.autocomplete import AutoCompleter
 from app.redirection import redirection
-from app.utils import history_command, manualSplit, operators, builtins,echo,type,history
+from app.utils import cd, history_command, manualSplit, operators, builtins,echo,type,history
 import readline
 
 
@@ -47,6 +47,9 @@ def functionNavigator(userInput):
         return type(userInput.replace("type ", ""))
     elif splitInput[0] == "pwd":
         print(os.getcwd())
+    elif splitInput[0] == "cd":
+        path = splitInput[1] if len(splitInput) > 1 else os.path.expanduser("~")
+        return cd(path)
     else:
         return execute_command(userInput)
         
