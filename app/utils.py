@@ -34,6 +34,7 @@ def manualSplit(s):
 operators = ['>', '1>', '2>', '>>','1>>','2>>']
 builtins = ['echo', 'type', 'exit','history']
 history = []
+appended_history_index = 0
 
 def echo(s,print_output=True):
         split = manualSplit(s)
@@ -89,8 +90,9 @@ def history_command(cmd):
     elif action == '-a':
         try:
             with open(filepath, 'a') as f:
-                for cmd in history:
-                    f.write(cmd + '\n')
+                for i in range(appended_history_index, len(history)):
+                    f.write(history[i] + '\n')
+            appended_history_index = len(history)
         except Exception as e:
             pass
     return
