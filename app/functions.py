@@ -23,6 +23,14 @@ def functionNavigator(userInput):
     history.append(userInput)
     splitInput = manualSplit(userInput)
     if splitInput[0] == "exit":
+        if os.environ['HISTFILE'] :
+                histfile = os.environ['HISTFILE']
+                try:
+                    with open(histfile, 'w') as f:
+                        for cmd in history:
+                            f.write(cmd + '\n')
+                except Exception as e:
+                    pass 
         if len(splitInput) > 1:
             if splitInput[1] == "0" or splitInput[1] == "1":
                 return sys.exit(int(splitInput[1]))
