@@ -35,7 +35,8 @@ builtins = ['echo', 'type', 'exit']
 def echo(s,print_output=True):
         split = manualSplit(s)
         output = ' '.join(split)
-        print(output)
+        if print_output:
+            print(output)
         return output
 
 def type(s,print_output=True):
@@ -52,5 +53,6 @@ def type(s,print_output=True):
                 break
         if result is None:
             result = f"{s} not found"
-    print(result)
+    if print_output:
+        print(result)
     return result

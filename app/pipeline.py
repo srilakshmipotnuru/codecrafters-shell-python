@@ -1,3 +1,4 @@
+import io
 import subprocess
 import sys
 from app.utils import manualSplit, builtins, echo, type
@@ -19,8 +20,10 @@ def pipeline(cmd):
                 prev_stdout.close()
             if args[0] == "echo":
                 prev_stdout = echo(command.replace("echo ", ""), print_output=False).encode('utf-8')
+                prev_stdout = io.BytesIO(prev_stdout)
             elif args[0] == "type":
                 prev_stdout = type(command.replace("type ", ""), print_output=False).encode('utf-8')
+                prev_stdout = io.BytesIO(prev_stdout)
             elif args[0] == "exit":
                 sys.exit(0)
         else:
