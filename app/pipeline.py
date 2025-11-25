@@ -1,5 +1,5 @@
 import subprocess
-from app.utils import manualSplit
+from utils import manualSplit
 
 def pipeline(cmd):
     if '|' not in cmd:
@@ -9,7 +9,7 @@ def pipeline(cmd):
     
     args1 = manualSplit(cmd1)
     args2 = manualSplit(cmd2)
-    
+    print(f"Executing pipeline: {args1} | {args2}")
     p1 = subprocess.Popen(args1, stdout=subprocess.PIPE)
     p2 = subprocess.Popen(args2, stdin=p1.stdout, stdout=subprocess.PIPE)
     p1.stdout.close()
