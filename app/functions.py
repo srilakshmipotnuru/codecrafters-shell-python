@@ -28,7 +28,7 @@ def functionNavigator(userInput):
                 return sys.exit(int(splitInput[1]))
         return sys.exit(0)
     elif splitInput[0] == "history":
-        return history_command(userInput.replace("history ", ""))
+        return history_command(userInput.replace("history ", "") if len(splitInput) > 1 else None)
     elif '|' in splitInput:
         return pipeline(userInput)
     elif any(op in splitInput for op in operators):
