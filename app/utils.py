@@ -61,5 +61,7 @@ def type(s,print_output=True):
     return result
 
 def history_command(limit=None):
-    for idx, cmd in enumerate(history[-limit:] if limit else history):
-        print(f"{idx + 1}  {cmd}")
+    idx= len(history) - (limit if limit else len(history))
+    for cmd in history[-limit:] if limit else history:
+        print(f"{idx+1}  {cmd}")
+        idx+=1
