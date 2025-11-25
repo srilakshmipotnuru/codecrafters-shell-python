@@ -86,6 +86,13 @@ def history_command(cmd):
                     f.write(cmd + '\n')
         except Exception as e:
             pass
+    elif action == '-a':
+        try:
+            with open(filepath, 'a') as f:
+                for cmd in history:
+                    f.write(cmd + '\n')
+        except Exception as e:
+            pass
     return
 
 
