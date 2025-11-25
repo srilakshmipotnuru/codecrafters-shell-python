@@ -30,3 +30,27 @@ def manualSplit(s):
         tokens.append(current)
     return tokens
 operators = ['>', '1>', '2>', '>>','1>>','2>>']
+builtins = ['echo', 'type', 'exit']
+
+def echo(s,print_output=True):
+        split = manualSplit(s)
+        output = ' '.join(split)
+        print(output)
+        return output
+
+def type(s,print_output=True):
+    result=None
+    if s.strip() in builtins:
+        result = f"{s} is a shell builtin"
+    else:
+        path_variable = os.getenv('PATH')
+        split_paths = path_variable.split(os.pathsep)
+        for path in split_paths:
+            full_path = os.path.join(path, s)
+            if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
+                result = f"{s} is {full_path}"
+                break
+        if result is None:
+            result = f"{s} not found"
+    print(result)
+    return result

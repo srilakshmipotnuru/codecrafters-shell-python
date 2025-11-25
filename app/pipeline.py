@@ -1,22 +1,41 @@
 import subprocess
-from app.utils import manualSplit
+import sys
+from app.utils import manualSplit, builtins, echo, type
 
 def pipeline(cmd):
     if '|' not in cmd:
         return 
-    commands = cmd.split('|')
-    cmd1, cmd2 = commands[0].strip(), commands[1].strip()
-    
-    args1 = manualSplit(cmd1)
-    args2 = manualSplit(cmd2)
-    
-    p1 = subprocess.Popen(args1, stdout=subprocess.PIPE)
-    p2 = subprocess.Popen(args2, stdin=p1.stdout, stdout=subprocess.PIPE)
-    p1.stdout.close()  # allow head to see EOF
+    commands = [c.strip() for c in cmd.split('|')]
+    if not commands:
+        return
 
-# Read head output line by line
-    for line in p2.stdout:
-        print(line.decode("utf-8"), end="")  # prints each line as it arrives
-
-    p2.stdout.close()
-    p1.kill()  # stop tail after head exits
+    processes=[]
+    prev_stdout = None
+    
+    for command in commands:
+        args=manualSplit(command)
+        if args[0] in builtins:
+            if prev_stdout:
+                prev_stdout.close()
+            if args[0] == "echo":
+                prev_stdout = echo(command.replace("echo ", ""), print_output=False).encode('utf-8')
+            elif args[0] == "type":
+                prev_stdout = type(command.replace("type ", ""), print_output=False).encode('utf-8')
+            elif args[0] == "exit":
+                sys.exit(0)
+        else:
+            p= subprocess.Popen(args, stdin=prev_stdout, stdout=subprocess.PIPE)
+            if prev_stdout:
+                prev_stdout.close()
+            prev_stdout = p.stdout
+            processes.append(p)
+    last_process = processes[-1]
+    for line in last_process.stdout:
+        print(line.decode("utf-8"), end="")
+        
+    last_process.stdout.close()
+    for p in processes[:-1]:
+        try:
+            p.kill()
+        except:
+            pass

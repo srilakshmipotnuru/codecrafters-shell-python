@@ -5,32 +5,9 @@ import shutil
 from app.pipeline import pipeline
 from app.autocomplete import AutoCompleter
 from app.redirection import redirection
-from app.utils import manualSplit, operators
+from app.utils import manualSplit, operators, builtins,echo,type
 import readline
 
-
-def echo(s):
-        split = manualSplit(s)
-        output = ' '.join(split)
-        print(output)
-        return output
-
-def type(s):
-    result=None
-    if s.strip() in ['echo', 'type', 'exit']:
-        result = f"{s} is a shell builtin"
-    else:
-        path_variable = os.getenv('PATH')
-        split_paths = path_variable.split(os.pathsep)
-        for path in split_paths:
-            full_path = os.path.join(path, s)
-            if os.path.isfile(full_path) and os.access(full_path, os.X_OK):
-                result = f"{s} is {full_path}"
-                break
-        if result is None:
-            result = f"{s} not found"
-    print(result)
-    return result
 
 def execute_command(command):
     args = manualSplit(command)
