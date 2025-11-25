@@ -36,7 +36,6 @@ def pipeline(cmd):
         else:
             p= subprocess.Popen(args, stdin=prev_stdout, stdout=subprocess.PIPE)
             if prev_stdout and prev_stdout != sys.stdin:
-                print('hey39')
                 try:
                     prev_stdout.close()
                 except Exception:
