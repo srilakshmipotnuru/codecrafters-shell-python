@@ -5,7 +5,7 @@ import shutil
 from app.pipeline import pipeline
 from app.autocomplete import AutoCompleter
 from app.redirection import redirection
-from app.utils import manualSplit, operators, builtins,echo,type
+from app.utils import history_command, manualSplit, operators, builtins,echo,type,history
 import readline
 
 
@@ -20,12 +20,15 @@ def execute_command(command):
         return result
 
 def functionNavigator(userInput):
+    history.append(userInput)
     splitInput = manualSplit(userInput)
     if splitInput[0] == "exit":
         if len(splitInput) > 1:
             if splitInput[1] == "0" or splitInput[1] == "1":
                 return sys.exit(int(splitInput[1]))
         return sys.exit(0)
+    elif splitInput[0] == "history":
+        return history_command()
     elif '|' in splitInput:
         return pipeline(userInput)
     elif any(op in splitInput for op in operators):

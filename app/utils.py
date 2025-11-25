@@ -33,6 +33,7 @@ def manualSplit(s):
     return tokens
 operators = ['>', '1>', '2>', '>>','1>>','2>>']
 builtins = ['echo', 'type', 'exit','history']
+history = []
 
 def echo(s,print_output=True):
         split = manualSplit(s)
@@ -58,3 +59,7 @@ def type(s,print_output=True):
     if print_output:
         print(result)
     return result
+
+def history_command():
+    for idx, cmd in enumerate(history):
+        print(f"{idx + 1}  {cmd}")
