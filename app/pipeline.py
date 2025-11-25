@@ -25,7 +25,7 @@ def pipeline(cmd):
                 except Exception:
                     pass
             if args[0] == "echo":
-                prev_stdout = echo(command.replace("echo ", ""), print_output=False)
+                prev_stdout = echo(command.replace("echo ", ""), print_output=False)+'\n'
             elif args[0] == "type":
                 prev_stdout = type(command.replace("type ", ""), print_output=False)
             r_fd,w_fd = os.pipe()
