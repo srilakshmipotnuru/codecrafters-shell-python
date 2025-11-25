@@ -60,8 +60,25 @@ def type(s,print_output=True):
         print(result)
     return result
 
-def history_command(limit=None):
-    idx= len(history) - (limit if limit else len(history))
-    for cmd in history[-limit:] if limit else history:
-        print(f"{idx+1}  {cmd}")
-        idx+=1
+def history_command(cmd):
+    args = manualSplit(cmd) if cmd else []
+    if not args or args[0].isdigit():
+        limit = int(args[0]) if args else None
+        idx= len(history) - (limit if limit else len(history))
+        for cmd in history[-limit:] if limit else history:
+            print(f"{idx+1}  {cmd}")
+            idx+=1
+        return
+    action,filepath = args[0], args[1] if len(args) > 1 else None
+    if not action or not filepath:
+        return
+    if action == '-r':
+        try:
+            with open(filepath, 'r') as f:
+                for line in f:
+                    history.append(line.strip())
+        except Exception as e:
+            pass
+    return
+
+
