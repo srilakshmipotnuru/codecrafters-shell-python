@@ -1,6 +1,6 @@
 from app.functions import repl
 import os
-from utils import history
+from app.utils import history
 
 
 def main():
