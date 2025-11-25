@@ -13,8 +13,11 @@ def pipeline(cmd):
     p1 = subprocess.Popen(args1, stdout=subprocess.PIPE)
     p2 = subprocess.Popen(args2, stdin=p1.stdout, stdout=subprocess.PIPE)
     p1.stdout.close()
-    p1.wait()
     out, _ = p2.communicate()
+    try:
+        p1.kill()
+    except Exception:
+        pass 
     decoded = out.decode("utf-8")
     print(decoded, end='')
     return decoded
