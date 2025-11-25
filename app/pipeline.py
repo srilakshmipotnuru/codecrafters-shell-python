@@ -1,5 +1,5 @@
 import subprocess
-from utils import manualSplit
+from app.utils import manualSplit
 
 def pipeline(cmd):
     if '|' not in cmd:
